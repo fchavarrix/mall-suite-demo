@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#07294E" />
+    <title>¡Ayuda a Kinti! · Kinetix Plaza</title>
+    <meta name="description" content="Un juego sobre la ruta real de Kinetix Plaza, un centro comercial demo de Lima: Kinti, el colibrí de Atlas, recoge flores camino a tu tienda y las abejas quieren quitárselas." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" />
+    <script type="module" crossorigin src="/assets/juego-CKpMEqnr.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three.core-zG-_dA1_.js">
+    <link rel="modulepreload" crossorigin href="/assets/BufferGeometryUtils-CFBaiboi.js">
+    <link rel="modulepreload" crossorigin href="/assets/chunk-X2E2A75O-PvbKfY1X.js">
+    <link rel="modulepreload" crossorigin href="/assets/chunk-KVLT22ON-BpkS53Cz.js">
+    <link rel="modulepreload" crossorigin href="/assets/sim-Cgj2iK3P.js">
+    <link rel="modulepreload" crossorigin href="/assets/guidance-BysyghNc.js">
+    <link rel="stylesheet" crossorigin href="/assets/sim-CN0_4E99.css">
+    <link rel="stylesheet" crossorigin href="/assets/juego-BoNrUhi5.css">
+  </head>
+  <body class="jg">
+    <div id="map" aria-label="Mapa del primer piso de Kinetix Plaza"></div>
+    <div id="loading" class="ak-loading">
+      <img src="/brand/kinti.svg" alt="" />
+      <p>Kinti está calentando las alas…</p>
+    </div>
+
+    <!-- Start: where you arrive and your store -->
+    <section class="intro" id="g-intro" hidden>
+      <img class="hero-kinti" src="/brand/kinti.svg" alt="" width="74" height="62" />
+      <h1>¡Ayuda a Kinti!</h1>
+      <p class="lead">Kinti, el colibrí de Atlas, vuela hasta tu tienda por la ruta real de Kinetix Plaza y recoge flores para su néctar. Cuidado con las abejas: ¡quieren quitarle las flores del pico!</p>
+      <ol class="rules">
+        <li><b>Mantén «Avanzar»</b> y Kinti vuela por la ruta. Cada flor que toca se queda en su pico.</li>
+        <li><b>¿Abeja cerca?</b> Kinti se asusta. Retrocede o <b>escóndete</b> en un local con toldo.</li>
+        <li><b>La cantuta dorada</b> te da Súper Kinti por 8 segundos, y <b>las gotas de rocío</b> espantan a una abeja cercana.</li>
+      </ol>
+      <label class="field">Llegas por
+        <select id="g-start"></select>
+      </label>
+      <label class="field">¿A qué tienda vas? (primer piso)
+        <input id="g-q" type="search" placeholder="Busca tu tienda" autocomplete="off" />
+      </label>
+      <ul class="stores" id="g-stores"></ul>
+      <button class="play" id="g-play" type="button" disabled>Elige una tienda</button>
+      <p class="keys">En computadora: <kbd>↑</kbd> avanzar · <kbd>↓</kbd> atrás · <kbd>E</kbd> esconderse · <kbd>Q</kbd> rocío</p>
+      <p class="fine" id="g-fine"></p>
+    </section>
+
+    <!-- In game -->
+    <div class="hud" id="hud" hidden>
+      <div class="top">
+        <div class="counter" aria-live="polite" aria-label="Flores que lleva Kinti">
+          <span id="h-flower"></span>
+          <b id="h-count">0</b>
+        </div>
+        <div class="progress"><i id="h-progress"></i></div>
+        <div class="energy" id="h-energy" hidden><span>Súper Kinti</span><i id="h-energy-bar"></i></div>
+      </div>
+      <p class="bubble" id="bubble" hidden></p>
+      <button type="button" id="b-drop" class="drop-btn" data-state="idle" aria-label="Sacudir una gota de rocío hacia la abeja más cercana">
+        <span id="h-drop-icon"></span>
+        <b id="h-drops">1</b>
+      </button>
+      <div class="controls">
+        <button type="button" id="b-back" class="ctl">Atrás</button>
+        <button type="button" id="b-go" class="ctl go">Avanzar</button>
+        <button type="button" id="b-hide" class="ctl hide" data-state="off" aria-disabled="true">Esconderse</button>
+      </div>
+    </div>
+
+    <!-- The end -->
+    <section class="end" id="end" hidden>
+      <h2 id="e-title"></h2>
+      <p class="delivered" id="e-delivered"></p>
+      <p class="score"><span id="e-score"></span> puntos</p>
+      <div class="prize" id="e-prize"></div>
+      <ul class="stats" id="e-stats"></ul>
+      <p class="refuges" id="e-refuges"></p>
+      <a class="real" id="e-real" href="../chat/">Llévame de verdad</a>
+      <button class="again" id="g-again" type="button">Jugar otra vez</button>
+    </section>
+
+  </body>
+</html>
